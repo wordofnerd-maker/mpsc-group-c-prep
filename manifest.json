@@ -1,0 +1,39 @@
+{
+  "id": "/mpsc-group-c-prep/",
+  "name": "MPSC Group C \u2014 Sagar's Study Arena",
+  "short_name": "MPSC Prep",
+  "description": "Self-reliant MPSC Group C Prelims bilingual study arena with OMR, PYQ tracking, and Drive PDF Vault.",
+  "start_url": "/mpsc-group-c-prep/",
+  "scope": "/mpsc-group-c-prep/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

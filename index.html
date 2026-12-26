@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MPSC Prep" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>MPSC Group C — Sagar's Study Arena (v3.7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120; --surface: #111827; --surface-2: #1e293b; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --primary: #3b82f6; --primary-hover: #2563eb;
+      --accent: #8b5cf6; --green: #10b981; --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #ef4444; --red-bg: rgba(239, 68, 68, 0.14); --amber: #f59e0b; --amber-bg: rgba(245, 158, 11, 0.14);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; max-width: 100%; height: auto;
+      overflow-x: clip; overflow-y: auto;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+      min-height: 100dvh; -webkit-tap-highlight-color: transparent;
+    }
+    button, select, input { font-family: inherit; }
+    .wrap { width: 100%; max-width: 1220px; margin: 0 auto; padding: 12px 14px 36px; }
+
+    /* STRICTLY NON-STICKY HEADER — ALWAYS SCROLLS OUT OF THE WAY */
+    .top-bar {
+      position: static !important;
+      width: 100%;
+      background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .top-inner { width: 100%; max-width: 1220px; margin: 0 auto; }
+    .top-row-1 {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .greet-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .greet-name { font-size: 1.06rem; font-weight: 800; color: #fff; }
+    .ver-tag {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .clock-pill {
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.77rem; color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .countdown-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .timer-pill {
+      background: linear-gradient(135deg, #1e3a8a, #312e81); border: 1px solid #4f46e5;
+      padding: 5px 10px; border-radius: 999px; font-size: 0.79rem; font-weight: 700;
+      color: #e0e7ff; font-variant-numeric: tabular-nums;
+    }
+    .days-pill {
+      padding: 5px 10px; border-radius: 999px; font-size: 0.79rem; font-weight: 800;
+      background: #1d4ed8; color: #fff;
+    }
+    .days-pill.warn { background: #b45309; }
+    .days-pill.urgent { background: #b91c1c; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.78; } }
+    .icon-btn {
+      background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .icon-btn:hover { color: #fff; border-color: var(--primary); }
+    .install-btn {
+      display: none; background: #059669; color: #fff; border: 1px solid #10b981;
+      padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .install-btn.show { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* COLLAPSIBLE SYLLABUS CARD */
+    .cov-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; width: 100%; min-width: 0;
+    }
+    .cov-summary-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; cursor: pointer; user-select: none;
+    }
+    .cov-title { font-size: 0.85rem; font-weight: 700; color: #fff; }
+    .cov-quick-pct { font-size: 0.84rem; color: #6ee7b7; font-weight: 800; }
+    .bar-track {
+      width: 100%; height: 9px; background: var(--surface-2);
+      border-radius: 999px; overflow: hidden; margin: 8px 0 6px;
+    }
+    .bar-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.5s ease;
+    }
+    .cov-details { display: block; margin-top: 6px; }
+    .cov-details.collapsed { display: none; }
+    .cov-stats { display: flex; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: 0.78rem; margin-bottom: 8px; }
+    .cov-stats strong { color: #fff; }
+    .milestones { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+    .ms-group { display: flex; flex-wrap: wrap; gap: 5px; }
+    .ms-badge { font-size: 0.71rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); }
+    .ms-badge.done { border-color: var(--green); background: var(--green-bg); color: #6ee7b7; font-weight: 700; }
+    .briefing-line {
+      margin-top: 8px; font-size: 0.79rem; color: #93c5fd;
+      background: rgba(59, 130, 246, 0.08); border-left: 3px solid var(--primary);
+      padding: 6px 10px; border-radius: 0 6px 6px 0; word-break: break-word;
+    }
+    .subj-grid {
+      display: none; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .subj-grid.open { display: grid; }
+    .subj-mini { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-size: 0.75rem; min-width: 0; }
+    .subj-mini-bar { height: 5px; background: #0f172a; border-radius: 99px; overflow: hidden; margin: 5px 0; }
+    .subj-mini-fill { height: 100%; background: #38bdf8; }
+
+    /* SELF-HEAL BANNER */
+    .heal-banner {
+      display: none; margin: 10px 0; padding: 12px 14px; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(59, 130, 246, 0.14));
+      border: 1px solid var(--amber); align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      width: 100%; min-width: 0;
+    }
+    .heal-banner.show { display: flex; }
+
+    /* CONTROLS */
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      margin: 10px 0; padding: 10px 12px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); width: 100%; min-width: 0;
+    }
+    .ctrl-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; min-width: 0; }
+    select, .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 11px; border-radius: 10px; font-size: 0.84rem; cursor: pointer; min-height: 38px;
+      max-width: 100%;
+    }
+    .btn { font-weight: 600; transition: all 0.15s ease; }
+    .btn:hover:not(:disabled) { border-color: var(--primary); background: #273549; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-green { background: #059669; border-color: #10b981; color: #fff; }
+    .btn-green:hover:not(:disabled) { background: #047857; }
+    .btn-purple { background: #6d28d9; border-color: #8b5cf6; color: #fff; }
+    .btn-amber { background: #d97706; border-color: #f59e0b; color: #fff; }
+
+    /* SUBJECT TABS */
+    .tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: thin; width: 100%;
+    }
+    .tab {
+      white-space: nowrap; padding: 7px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; flex-shrink: 0;
+    }
+    .tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    /* ARENA GRID — STRICT SINGLE-COLUMN ON MOBILE & NARROW WINDOWS */
+    .arena {
+      display: grid; grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 14px; align-items: start; width: 100%;
+    }
+    .arena > div, .arena > aside { min-width: 0; width: 100%; }
+
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; width: 100%; min-width: 0;
+    }
+    .q-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 6px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+      font-size: 0.73rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35);
+      word-break: break-word; overflow-wrap: anywhere;
+    }
+    .pill.source { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .pill.pyq { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); }
+    .pill.extra { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.4); }
+
+    .q-stem-mr { font-size: 1.06rem; font-weight: 600; color: #fff; margin-bottom: 6px; overflow-wrap: anywhere; }
+    .q-stem-en { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 15px; overflow-wrap: anywhere; }
+
+    .opt-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 12px 13px; border-radius: 12px; min-height: 48px;
+      background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text);
+      cursor: pointer; display: flex; gap: 11px; align-items: flex-start; transition: all 0.15s ease;
+    }
+    .opt-btn > div { min-width: 0; flex: 1; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #243247; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-key {
+      min-width: 28px; height: 28px; border-radius: 8px; background: #0f172a; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; color: #93c5fd; flex-shrink: 0;
+    }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-bg); }
+    .opt-btn.correct .opt-key { background: var(--green); color: #052e16; border-color: var(--green); }
+    .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); }
+    .opt-btn.wrong .opt-key { background: var(--red); color: #fff; border-color: var(--red); }
+    .opt-mr { font-size: 0.96rem; font-weight: 500; color: #fff; overflow-wrap: anywhere; }
+    .opt-en { font-size: 0.85rem; color: #94a3b8; margin-top: 2px; overflow-wrap: anywhere; }
+
+    .explain-box { margin-top: 14px; padding: 14px; border-radius: 12px; background: #0f172a; border: 1.5px solid #3b82f6; display: none; width: 100%; min-width: 0; }
+    .explain-box.show { display: block; }
+    .exp-status { font-weight: 800; font-size: 0.96rem; margin-bottom: 10px; }
+    .exp-section {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      white-space: pre-wrap; font-size: 0.9rem; overflow-wrap: anywhere;
+    }
+    .exp-section h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #93c5fd; margin-bottom: 5px; }
+    .exp-section strong { color: #f8fafc; }
+    .exp-section.pyq-box { border-color: #8b5cf6; background: rgba(139, 92, 246, 0.1); }
+    .exp-section.pyq-box h4 { color: #c4b5fd; }
+    .exp-section.trick { border-color: var(--amber); background: rgba(245, 158, 11, 0.09); }
+    .exp-section.trick h4 { color: #fcd34d; }
+    .exp-section.trap { border-color: var(--red); background: rgba(239, 68, 68, 0.09); }
+    .exp-section.trap h4 { color: #fca5a5; }
+
+    .q-nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--border);
+    }
+
+    /* SIDEBAR */
+    .side-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; width: 100%; min-width: 0; }
+    .score-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+    .stat-val { font-size: 1.12rem; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
+    .omr-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      max-height: 260px; overflow-y: auto; margin-top: 10px; padding-right: 2px;
+    }
+    .omr-dot {
+      height: 36px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #cbd5e1; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .omr-dot.active { border: 2px solid #60a5fa; color: #fff; background: #1d4ed8; }
+    .omr-dot.ok { background: var(--green-bg); border-color: var(--green); color: #6ee7b7; }
+    .omr-dot.bad { background: var(--red-bg); border-color: var(--red); color: #fca5a5; }
+    .omr-dot.extra-dot { border-style: dashed; }
+
+    .fuel-card {
+      margin-top: 14px; padding: 15px; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.22), rgba(37, 99, 235, 0.16));
+      border: 1.5px solid var(--accent); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; min-width: 0;
+    }
+    .submit-study-bar {
+      margin: 16px 0 10px; padding: 18px; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(5, 150, 105, 0.24));
+      border: 2px solid var(--green); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; min-width: 0;
+    }
+    .submit-study-btn {
+      padding: 13px 22px; font-size: 0.98rem; font-weight: 800; border-radius: 12px;
+      background: #10b981; color: #052e16; border: none; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+    .submit-study-btn:hover { background: #34d399; }
+
+    .vault-card { margin: 12px 0 28px; padding: 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); width: 100%; min-width: 0; }
+    .vault-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .vault-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pdf-result { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--green-bg); border: 1px solid var(--green); display: none; font-size: 0.88rem; overflow-wrap: anywhere; }
+    .pdf-result.show { display: block; }
+    .pdf-result a { color: #6ee7b7; font-weight: 700; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 520px; background: var(--surface); border: 1.5px solid var(--primary); border-radius: 16px; padding: 20px; }
+    .modal input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0b1120; color: #fff; font-size: 0.88rem; margin-bottom: 12px; }
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 120;
+      background: #1e293b; border: 1px solid var(--primary); color: #fff; max-width: 92vw;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+      display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.45); text-align: center;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 920px) {
+      .arena { grid-template-columns: 1fr; }
+      .q-card, .side-card, .vault-card, .submit-study-bar, .fuel-card { min-width: 0; width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 10px 10px 28px; }
+      .top-bar { padding: 10px 10px; }
+      .greet-name { font-size: 0.98rem; }
+      .clock-pill { font-size: 0.72rem; padding: 3px 8px; }
+      .timer-pill, .days-pill { font-size: 0.74rem; padding: 4px 9px; }
+      .q-card { padding: 13px; }
+      .q-stem-mr { font-size: 1rem; }
+      .q-stem-en { font-size: 0.9rem; }
+      .controls { padding: 9px; }
+      .ctrl-group { width: 100%; justify-content: space-between; }
+      .ctrl-group select { flex: 1; min-width: 125px; }
+      .q-nav .ctrl-group { width: 100%; }
+      .q-nav .btn { flex: 1; text-align: center; }
+      .submit-study-btn { width: 100%; text-align: center; }
+      .omr-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-inner">
+    <div class="top-row-1">
+      <div class="greet-box">
+        <span class="greet-name" id="greetName">👋 Hi Sagar</span>
+        <span class="ver-tag">v3.7 Mobile</span>
+        <span class="clock-pill" id="liveClock">Loading IST...</span>
+      </div>
+      <div class="countdown-wrap">
+        <span class="timer-pill" id="examCountdown">⏱️ --d:--h:--m:--s</span>
+        <span class="days-pill" id="daysLeftBadge">🔥 -- Days Left</span>
+        <button class="install-btn" id="installAppBtn" onclick="promptInstallApp()">📲 Install App</button>
+        <button class="icon-btn" onclick="openUrlModal()" title="Settings & Cache Reset">⚙️</button>
+      </div>
+    </div>
+
+    <div class="cov-card">
+      <div class="cov-summary-row" onclick="toggleCovDetails()">
+        <span class="cov-title">📊 Syllabus Progress (<span id="covDone">0 / 147</span> topics)</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="cov-quick-pct" id="covPct">0%</span>
+          <span class="icon-btn" id="covToggleLbl" style="padding:3px 8px;font-size:0.74rem;">Details ▾</span>
+        </div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="covBarFill"></div></div>
+
+      <div class="cov-details" id="covDetails">
+        <div class="cov-stats">
+          <span>Target: <strong id="deadlineLbl">2027-01-22</strong></span>
+          <span>Left: <strong id="covLeft">147</strong></span>
+          <span>Mastered: <strong id="covMastered" style="color:#6ee7b7">0</strong></span>
+          <span>Needs Rev: <strong id="covWeak" style="color:#fca5a5">0</strong></span>
+          <span>All-Time Net: <strong id="allTimeNet">0</strong> (<span id="allTimeAcc">0%</span>)</span>
+          <span>Streak: <strong id="activeDays">0d</strong></span>
+        </div>
+        <div class="milestones">
+          <div class="ms-group" id="milestoneRow"></div>
+          <button class="icon-btn" onclick="toggleSubjectBreakdown()">📚 7-Subject Breakdown</button>
+        </div>
+        <div class="briefing-line" id="briefingLine">Syncing Sagar's cross-device memory...</div>
+        <div class="subj-grid" id="subjGrid"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="heal-banner" id="healBanner">
+    <div>
+      <strong style="color:#fcd34d;">⚡ Today's 100-Q Paper Has Remaining Subjects to Build</strong>
+      <div style="font-size:0.83rem;color:#e2e8f0;margin-top:2px;" id="healText"></div>
+    </div>
+    <button class="btn btn-amber" id="healBtn" onclick="buildMissingSubjects()">⚡ Build Missing Subjects Now</button>
+  </section>
+
+  <section class="controls">
+    <div class="ctrl-group">
+      <select id="dateSelect" onchange="loadExam(this.value)">
+        <option value="LATEST">📅 Latest Daily Mock</option>
+        <option value="ALL_DATES">📚 All-Time Question Bank</option>
+      </select>
+      <select id="langSelect" onchange="setLang(this.value)">
+        <option value="BOTH">🌐 मराठी + English</option>
+        <option value="MR">मराठी फक्त</option>
+        <option value="EN">English Only</option>
+      </select>
+      <button class="btn" onclick="refreshAll()">🔄 Sync</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="clock-pill" id="sessionTimer">⏱️ 60:00</span>
+      <button class="btn" id="timerToggleBtn" onclick="toggleSessionTimer()">▶ Start</button>
+      <button class="btn" onclick="resetSessionTimer()">↺</button>
+    </div>
+  </section>
+
+  <div class="tabs" id="subjectTabs"></div>
+
+  <div class="arena">
+    <div>
+      <section class="q-card" id="questionArea">
+        <div style="text-align:center;padding:36px 10px;color:var(--muted);">Loading your MPSC Group C exam paper...</div>
+      </section>
+
+      <section class="fuel-card" id="extraFuelCard">
+        <div>
+          <strong style="font-size:0.98rem;color:#e9d5ff;">🚀 Study Never Stops — Extra Study Fuel (+<span id="fuelSizeLbl">20</span> Qs)</strong>
+          <div style="font-size:0.81rem;color:#cbd5e1;margin-top:3px;">
+            Injects weak-topic twists &amp; Drive-grounded PYQs without spoiling tomorrow's syllabus.
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <select id="fuelFocus">
+            <option value="ALL">All 7 Subjects (Balanced)</option>
+            <option value="WEAK_ONLY">🔥 Weak Topics Only</option>
+            <option value="Indian Polity">Indian Polity Focus</option>
+            <option value="Maths & Reasoning">Maths &amp; Reasoning Focus</option>
+            <option value="General Science">General Science Focus</option>
+            <option value="Economics">Economics Focus</option>
+            <option value="Geography">Geography Focus</option>
+            <option value="History">History Focus</option>
+            <option value="Current Affairs">Current Affairs Focus</option>
+          </select>
+          <button class="btn btn-purple" id="fuelBtn" onclick="loadExtraFuel()">⚡ Load Extra Fuel</button>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="side-card">
+        <strong style="font-size:0.9rem;">📊 Live Session Score (+1 / -0.25)</strong>
+        <div class="score-grid">
+          <div class="stat-box"><div class="stat-val" id="scSolved">0</div><div class="stat-lbl">Attempted</div></div>
+          <div class="stat-box"><div class="stat-val" id="scNet" style="color:#60a5fa">0.00</div><div class="stat-lbl">Net Score</div></div>
+          <div class="stat-box"><div class="stat-val" id="scOk" style="color:#6ee7b7">0</div><div class="stat-lbl">Correct (+1)</div></div>
+          <div class="stat-box"><div class="stat-val" id="scBad" style="color:#fca5a5">0</div><div class="stat-lbl">Wrong (-0.25)</div></div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.9rem;">📝 OMR Palette (Synced)</strong>
+          <span style="font-size:0.75rem;color:var(--muted);" id="paletteCount">0 Qs</span>
+        </div>
+        <div class="omr-grid" id="omrGrid"></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="submit-study-bar">
+    <div>
+      <h3 style="font-size:1.12rem;color:#6ee7b7;">✅ Done with Today's Study?</h3>
+      <div style="font-size:0.84rem;color:#d1fae5;margin-top:3px;">
+        Saves your full cross-device progress, updates syllabus memory, and compiles today's Unicode Marathi + English notes PDF directly into your Google Drive Vault.
+      </div>
+    </div>
+    <button class="submit-study-btn" id="submitStudyBtn" onclick="finishAndCompile()">🏁 Submit Today's Study &amp; Build Notes PDF</button>
+  </section>
+
+  <section class="vault-card">
+    <div class="vault-head">
+      <div>
+        <h3 style="font-size:1.02rem;">📁 Organized Google Drive Notes &amp; Permanent PDF Vault</h3>
+        <div style="font-size:0.79rem;color:var(--muted);margin-top:3px;">
+          Today's Notes: <strong id="vTodayNotes" style="color:#fff">0</strong> •
+          All-Time Archived: <strong id="vAllNotes" style="color:#fff">0</strong> •
+          Extra Fuel Notes: <strong id="vExtraNotes" style="color:#fff">0</strong> •
+          Last Compiled: <span id="vLastCompiled">--</span>
+        </div>
+      </div>
+      <a id="driveVaultLink" href="#" target="_blank" class="btn btn-primary" style="text-decoration:none;">📂 Open Drive Vault</a>
+    </div>
+
+    <div class="vault-actions">
+      <button class="btn btn-green" onclick="exportPDF('today', 'ALL')">📄 Today's Notes PDF</button>
+      <select id="pdfSubjectSelect">
+        <option value="ALL">All 7 Subjects (Master Book)</option>
+        <option value="General Science">01. General Science</option>
+        <option value="Indian Polity">02. Indian Polity</option>
+        <option value="Economics">03. Economics</option>
+        <option value="Geography">04. Geography</option>
+        <option value="History">05. History</option>
+        <option value="Current Affairs">06. Current Affairs</option>
+        <option value="Maths & Reasoning">07. Maths &amp; Reasoning</option>
+      </select>
+      <button class="btn" onclick="exportPDF('all', document.getElementById('pdfSubjectSelect').value)">📚 Subject Master PDF</button>
+      <button class="btn" onclick="exportPDF('extra', 'ALL')">⚡ Extra PYQ PDF</button>
+      <button class="btn btn-amber" onclick="exportPDF('memory', 'ALL')">🧠 Weak Memory Tricks</button>
+      <button class="btn" onclick="copyChatReport()">📋 Copy Report</button>
+    </div>
+
+    <div class="pdf-result" id="pdfResult"></div>
+  </section>
+</main>
+
+<div class="modal-bg" id="urlModal">
+  <div class="modal">
+    <h2 style="margin-bottom:8px;">⚙️ App Settings &amp; Backend URL</h2>
+    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">Your Google Apps Script Web App URL is pre-connected. If the layout ever looks outdated after an update, tap <strong>Clear App Cache</strong>.</p>
+    <input type="url" id="urlInput" placeholder="https://script.google.com/macros/s/.../exec" />
+    <div id="urlErr" style="color:#fca5a5;font-size:0.82rem;margin-bottom:10px;"></div>
+    <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;">
+      <button class="btn btn-amber" onclick="clearAppCache()">🧹 Clear App Cache</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="closeUrlModal()">Cancel</button>
+        <button class="btn btn-primary" id="saveUrlBtn" onclick="saveBackendUrl()">Verify &amp; Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbztXxlZIBD6ivnsMYiXRSsknK5y34KmPk3TfIe8io_8u6qh89vxmPFnsuLBH9hbJxZ8/exec';
+  var API_URL = localStorage.getItem('MPSC_API_URL') || DEFAULT_API_URL;
+  var deferredPrompt = null;
+
+  var state = {
+    site: null, examDate: '', allQuestions: [], filtered: [], activeSubject: 'ALL',
+    curIdx: 0, lang: localStorage.getItem('MPSC_LANG') || 'BOTH',
+    answers: {}, explanations: {}, missingSubjects: [], extraRound: 1,
+    secLeft: 3600, timerRunning: false, timerHandle: null, sessionId: 'S_' + Date.now()
+  };
+
+  // PWA INSTALL PROMPT + SERVICE WORKER REGISTRATION
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    var btn = document.getElementById('installAppBtn');
+    if (btn) btn.classList.add('show');
+  });
+  window.addEventListener('appinstalled', function() {
+    deferredPrompt = null;
+    var btn = document.getElementById('installAppBtn');
+    if (btn) btn.classList.remove('show');
+    showToast('✅ MPSC Prep App installed on your device!');
+  });
+  async function promptInstallApp() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    document.getElementById('installAppBtn').classList.remove('show');
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
+    });
+  }
+
+  async function clearAppCache() {
+    try {
+      if ('caches' in window) {
+        var keys = await caches.keys();
+        await Promise.all(keys.map(function(k) { return caches.delete(k); }));
+      }
+      if ('serviceWorker' in navigator) {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(function(r) { return r.unregister(); }));
+      }
+      showToast('🧹 Cache cleared! Reloading latest version...');
+      setTimeout(function() { location.reload(true); }, 600);
+    } catch (e) {
+      location.reload();
+    }
+  }
+
+  function initMobileLayout() {
+    var det = document.getElementById('covDetails');
+    var lbl = document.getElementById('covToggleLbl');
+    if (window.innerWidth <= 920) {
+      det.classList.add('collapsed');
+      lbl.textContent = 'Details ▾';
+    } else {
+      det.classList.remove('collapsed');
+      lbl.textContent = 'Hide ▴';
+    }
+  }
+  function toggleCovDetails() {
+    var det = document.getElementById('covDetails');
+    var lbl = document.getElementById('covToggleLbl');
+    det.classList.toggle('collapsed');
+    lbl.textContent = det.classList.contains('collapsed') ? 'Details ▾' : 'Hide ▴';
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastT);
+    window._toastT = setTimeout(function() { t.classList.remove('show'); }, 3800);
+  }
+
+  function escHtml(s) {
+    return String(s || '').split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
+  }
+
+  // Safely render **bold** inside Gemini explanations without breaking HTML
+  function formatNoteHtml(s) {
+    var safe = escHtml(s);
+    var parts = safe.split('**');
+    if (parts.length < 3) return safe;
+    var out = '';
+    for (var i = 0; i < parts.length; i++) {
+      if (i % 2 === 1 && i < parts.length - 1) out += '<strong>' + parts[i] + '</strong>';
+      else out += parts[i];
+    }
+    return out;
+  }
+
+  function startClocks() {
+    function tick() {
+      var now = new Date();
+      var clockStr = now.toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+      });
+      document.getElementById('liveClock').textContent = '🕒 ' + clockStr + ' IST';
+      var examDateStr = (state.site && state.site.examDate) ? state.site.examDate : '2027-01-24';
+      var target = new Date(examDateStr + 'T10:00:00+05:30');
+      var diff = target.getTime() - now.getTime();
+      var badge = document.getElementById('daysLeftBadge');
+      if (diff <= 0) {
+        document.getElementById('examCountdown').textContent = '🎯 EXAM DAY!';
+        badge.textContent = '🔥 All The Best, Sagar!';
+        badge.className = 'days-pill urgent';
+        return;
+      }
+      var days = Math.floor(diff / 86400000);
+      var hrs = Math.floor((diff % 86400000) / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+      document.getElementById('examCountdown').textContent = '⏱️ ' + days + 'd:' + pad(hrs) + 'h:' + pad(mins) + 'm:' + pad(secs) + 's';
+      var daysCeil = Math.ceil(diff / 86400000);
+      badge.textContent = '🔥 ' + daysCeil + ' Days Left';
+      badge.className = 'days-pill' + (daysCeil <= 7 ? ' urgent' : (daysCeil <= 15 ? ' warn' : ''));
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  async function apiPost(payload) {
+    if (!API_URL) { openUrlModal(); throw new Error('Backend URL not configured'); }
+    var lastErr = null;
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        var res = await fetch(API_URL, {
+          method: 'POST', redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        var data = await res.json();
+        if (data && data.error) throw new Error(data.error);
+        return data;
+      } catch (err) {
+        lastErr = err;
+        if (attempt === 0) await new Promise(function(r) { setTimeout(r, 3000); });
+      }
+    }
+    throw lastErr;
+  }
+
+  function openUrlModal() { document.getElementById('urlInput').value = API_URL || ''; document.getElementById('urlErr').textContent = ''; document.getElementById('urlModal').classList.add('open'); }
+  function closeUrlModal() { document.getElementById('urlModal').classList.remove('open'); }
+
+  async function saveBackendUrl() {
+    var val = document.getElementById('urlInput').value.trim();
+    var errEl = document.getElementById('urlErr');
+    if (!val || val.indexOf('script.google.com/macros/s/') === -1) { errEl.textContent = 'Please paste a valid Google Apps Script Web App URL ending in /exec'; return; }
+    var btn = document.getElementById('saveUrlBtn');
+    btn.disabled = true; btn.textContent = 'Verifying...'; errEl.textContent = '';
+    try {
+      var res = await fetch(val, { method: 'GET', redirect: 'follow' });
+      var data = await res.json();
+      if (data.status !== 'OK') throw new Error('Backend did not return OK');
+      API_URL = val; localStorage.setItem('MPSC_API_URL', val);
+      closeUrlModal(); showToast('✅ Connected to ' + (data.user || 'Sagar') + ' Backend!'); refreshAll();
+    } catch (e) {
+      errEl.textContent = 'Connection failed: ' + e.message;
+    } finally { btn.disabled = false; btn.textContent = 'Verify & Save'; }
+  }
+
+  function cacheKey(date) { return 'MPSC_STATE_' + (date || 'LATEST'); }
+  function saveLocalCheckpoint() {
+    if (!state.examDate) return;
+    try { localStorage.setItem(cacheKey(state.examDate), JSON.stringify({ answers: state.answers, explanations: state.explanations, curIdx: state.curIdx, secLeft: state.secLeft })); } catch (e) {}
+  }
+  function loadLocalCheckpoint(date) {
+    try {
+      var raw = localStorage.getItem(cacheKey(date));
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      state.answers = saved.answers || {};
+      state.explanations = saved.explanations || {};
+      state.curIdx = saved.curIdx || 0;
+      if (typeof saved.secLeft === 'number') state.secLeft = saved.secLeft;
+    } catch (e) {}
+  }
+
+  async function refreshAll() {
+    if (!API_URL) { openUrlModal(); return; }
+    try {
+      var site = await apiPost({ action: 'getSiteState' });
+      state.site = site; renderTopBar(site);
+      populateDateDropdown(site.availableDates || []);
+      await loadExam(document.getElementById('dateSelect').value || 'LATEST');
+    } catch (e) { showToast('Sync error: ' + e.message); }
+  }
+
+  function renderTopBar(s) {
+    var hr = Number(new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }));
+    var part = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
+    document.getElementById('greetName').textContent = '👋 Hi ' + (s.userName || 'Sagar') + ' • ' + part;
+    document.getElementById('deadlineLbl').textContent = s.syllabusDeadline || '2027-01-22';
+    document.getElementById('fuelSizeLbl').textContent = Math.min(20, s.extraFuelBatchSize || 20);
+    var syl = s.syllabus || {};
+    document.getElementById('covPct').textContent = (syl.percentCompleted || 0) + '%';
+    document.getElementById('covDone').textContent = (syl.completedSlices || 0) + ' / ' + (syl.totalSlices || 147);
+    document.getElementById('covLeft').textContent = syl.remainingSlices || 0;
+    document.getElementById('covMastered').textContent = syl.masteredSlices || 0;
+    document.getElementById('covWeak').textContent = syl.needsRevisionSlices || 0;
+    document.getElementById('covBarFill').style.width = (syl.percentCompleted || 0) + '%';
+    var mem = s.memory || {};
+    document.getElementById('allTimeNet').textContent = mem.allTimeNet || 0;
+    document.getElementById('allTimeAcc').textContent = (mem.allTimeAcc || 0) + '%';
+    document.getElementById('activeDays').textContent = (mem.activeDays || 0) + 'd';
+    document.getElementById('briefingLine').textContent = mem.briefing || 'Ready to conquer MPSC Group C Prelims!';
+    var msHtml = '';
+    (s.milestones || []).forEach(function(m) { msHtml += '<span class="ms-badge' + (m.unlocked ? ' done' : '') + '">' + (m.unlocked ? '✅ ' : '🔒 ') + escHtml(m.label) + '</span>'; });
+    document.getElementById('milestoneRow').innerHTML = msHtml;
+    var sgHtml = '';
+    var byS = syl.bySubject || {};
+    Object.keys(byS).forEach(function(name) {
+      var o = byS[name];
+      sgHtml += '<div class="subj-mini"><div style="display:flex;justify-content:space-between;font-weight:700;"><span>' + escHtml(name) + '</span><span>' + o.pct + '%</span></div><div class="subj-mini-bar"><div class="subj-mini-fill" style="width:' + o.pct + '%"></div></div><div style="color:var(--muted);display:flex;justify-content:space-between;"><span>Done ' + o.completed + '/' + o.total + '</span><span>Acc: ' + o.accuracy + '%</span></div></div>';
+    });
+    document.getElementById('subjGrid').innerHTML = sgHtml;
+    document.getElementById('vTodayNotes').textContent = mem.todayNotesCount || 0;
+    document.getElementById('vAllNotes').textContent = mem.totalNotesArchived || 0;
+    document.getElementById('vExtraNotes').textContent = mem.extraNotesCount || 0;
+    document.getElementById('vLastCompiled').textContent = mem.lastCompiledAt || '--';
+    if (s.driveVaultUrl) document.getElementById('driveVaultLink').href = s.driveVaultUrl;
+  }
+
+  function toggleSubjectBreakdown() { document.getElementById('subjGrid').classList.toggle('open'); }
+
+  function populateDateDropdown(dates) {
+    var sel = document.getElementById('dateSelect');
+    var cur = sel.value || 'LATEST';
+    var html = '<option value="LATEST">📅 Latest Daily Mock</option>';
+    dates.forEach(function(d) { html += '<option value="' + escHtml(d) + '">📆 ' + escHtml(d) + '</option>'; });
+    html += '<option value="ALL_DATES">📚 All-Time Question Bank</option>';
+    sel.innerHTML = html; sel.value = cur;
+  }
+
+  async function loadExam(dateVal) {
+    document.getElementById('questionArea').innerHTML = '<div style="text-align:center;padding:36px;color:var(--muted);">Syncing questions &amp; cross-device OMR progress from Google Sheets...</div>';
+    try {
+      var res = await apiPost({ action: 'getDailyExam', examDate: dateVal || 'LATEST' });
+      state.examDate = res.examDate || 'TODAY';
+      state.allQuestions = (res.questions || []).concat(res.extraQuestions || []);
+      state.missingSubjects = res.missingSubjects || [];
+      state.extraRound = Math.max(1, Math.floor((res.extraQuestions || []).length / 20) + 1);
+
+      state.answers = {};
+      state.explanations = {};
+      state.curIdx = 0;
+      loadLocalCheckpoint(state.examDate);
+
+      if (res.savedAnswers) {
+        Object.keys(res.savedAnswers).forEach(function(k) { state.answers[k] = res.savedAnswers[k]; });
+      }
+      if (res.savedExplanations) {
+        Object.keys(res.savedExplanations).forEach(function(k) { state.explanations[k] = res.savedExplanations[k]; });
+      }
+
+      renderHealBanner();
+      renderSubjectTabs();
+      applyFilter('ALL');
+      updateScoreboard();
+      updateTimerDisplay();
+    } catch (e) {
+      document.getElementById('questionArea').innerHTML = '<div style="color:#fca5a5;padding:24px;">Error loading exam: ' + escHtml(e.message) + '</div>';
+    }
+  }
+
+  function renderHealBanner() {
+    var banner = document.getElementById('healBanner');
+    if (state.missingSubjects && state.missingSubjects.length > 0) {
+      document.getElementById('healText').textContent = 'Pending for today (' + state.missingSubjects.length + '): ' + state.missingSubjects.join(', ') + '. Click to generate 1-by-1 in fast 10-Q chunks.';
+      banner.classList.add('show');
+    } else { banner.classList.remove('show'); }
+  }
+
+  async function buildMissingSubjects() {
+    var btn = document.getElementById('healBtn');
+    var list = state.missingSubjects.slice();
+    if (!list.length) return;
+    btn.disabled = true; var doneCount = 0;
+    for (var i = 0; i < list.length; i++) {
+      var subj = list[i]; var passes = 0;
+      while (passes < 3) {
+        passes++;
+        btn.textContent = '⏳ Building ' + subj + ' (' + (i + 1) + '/' + list.length + ')...';
+        showToast('📄 Reading Drive PDF & generating ' + subj + '...');
+        try {
+          var res = await apiPost({ action: 'generateMissingSubject', subject: subj });
+          if (!res || res.complete !== false) { doneCount++; break; }
+        } catch (e) { showToast('⚠️ ' + subj + ' paused: ' + e.message); passes = 99; break; }
+      }
+      if (passes === 99) break;
+    }
+    btn.disabled = false; btn.textContent = '⚡ Build Missing Subjects Now';
+    if (doneCount > 0) { showToast('✅ Built ' + doneCount + ' subject(s)!'); await refreshAll(); }
+  }
+
+  function renderSubjectTabs() {
+    var counts = { ALL: state.allQuestions.length };
+    state.allQuestions.forEach(function(q) { counts[q.Subject] = (counts[q.Subject] || 0) + 1; });
+    var order = ['ALL', 'General Science', 'Indian Polity', 'Economics', 'Geography', 'History', 'Current Affairs', 'Maths & Reasoning'];
+    var container = document.getElementById('subjectTabs'); container.innerHTML = '';
+    order.forEach(function(s) {
+      if (s !== 'ALL' && !counts[s]) return;
+      var btn = document.createElement('button');
+      btn.className = 'tab' + (state.activeSubject === s ? ' active' : '');
+      btn.textContent = (s === 'ALL' ? 'All Subjects' : s) + ' (' + (counts[s] || 0) + ')';
+      btn.onclick = function() { applyFilter(s); };
+      container.appendChild(btn);
+    });
+  }
+
+  function applyFilter(subj) {
+    state.activeSubject = subj;
+    state.filtered = (subj === 'ALL') ? state.allQuestions.slice() : state.allQuestions.filter(function(q) { return q.Subject === subj; });
+    if (state.curIdx >= state.filtered.length) state.curIdx = 0;
+    renderSubjectTabs(); renderQuestion(); renderPalette();
+  }
+
+  function setLang(val) { state.lang = val; localStorage.setItem('MPSC_LANG', val); renderQuestion(); }
+
+  function renderQuestion() {
+    var box = document.getElementById('questionArea');
+    if (!state.filtered.length) {
+      box.innerHTML = '<div style="text-align:center;padding:34px 12px;color:var(--muted);">No questions generated yet for this filter. Tap <strong>Build Missing Subjects Now</strong> above!</div>';
+      return;
+    }
+    var q = state.filtered[state.curIdx];
+    var ans = state.answers[q.QID];
+    var exp = state.explanations[q.QID];
+    var isExtra = String(q.SourceType || '').indexOf('EXTRA_FUEL') === 0;
+    var showMR = state.lang !== 'EN'; var showEN = state.lang !== 'MR';
+
+    var html = '<div class="q-meta">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+        '<span class="pill">Q' + (state.curIdx + 1) + ' / ' + state.filtered.length + ' • ' + escHtml(q.Subject) + '</span>' +
+        '<span class="pill" style="background:var(--surface-2);color:#e2e8f0;border-color:var(--border);">' + escHtml(q.Topic) + ' (' + escHtml(q.SliceID) + ')</span>' +
+        '<span class="pill pyq" title="' + escHtml(q.PYQFrequency || 'MPSC exam trend') + '">📅 ' + escHtml(q.PYQTag || 'PYQ / Expected Trend') + '</span>' +
+        (isExtra ? '<span class="pill extra">⚡ Extra Study Fuel</span>' : '') +
+      '</div>' +
+      '<span class="pill source">📄 ' + escHtml(q.SourceType || 'Drive Syllabus') + '</span>' +
+    '</div>';
+
+    if (showMR) html += '<div class="q-stem-mr">' + escHtml(q.Q_MR) + '</div>';
+    if (showEN) html += '<div class="q-stem-en">' + escHtml(q.Q_EN) + '</div>';
+
+    var opts = [
+      { k: 'A', mr: q.OptA_MR, en: q.OptA_EN }, { k: 'B', mr: q.OptB_MR, en: q.OptB_EN },
+      { k: 'C', mr: q.OptC_MR, en: q.OptC_EN }, { k: 'D', mr: q.OptD_MR, en: q.OptD_EN }
+    ];
+    html += '<div class="opt-list">';
+    opts.forEach(function(o) {
+      var cls = 'opt-btn';
+      if (ans) { if (o.k === q.CorrectOpt) cls += ' correct'; else if (o.k === ans) cls += ' wrong'; }
+      html += '<button class="' + cls + '" ' + (ans ? 'disabled' : '') + ' onclick="selectOption(\'' + o.k + '\')"><span class="opt-key">' + o.k + '</span><div>' + (showMR ? '<div class="opt-mr">' + escHtml(o.mr) + '</div>' : '') + (showEN ? '<div class="opt-en">' + escHtml(o.en) + '</div>' : '') + '</div></button>';
+    });
+    html += '</div>';
+
+    html += '<div class="explain-box' + (ans ? ' show' : '') + '" id="explainBox">';
+    if (ans) {
+      var isOk = (ans === q.CorrectOpt);
+      html += '<div class="exp-status" style="color:' + (isOk ? '#6ee7b7' : '#fca5a5') + ';">' + (isOk ? '✅ बरोबर! Correct (+1.00)' : '❌ चुकले! Wrong (-0.25) — Correct Answer: Option ' + escHtml(q.CorrectOpt)) + '</div>';
+      if (!exp || exp._loading) {
+        html += '<div style="color:#93c5fd;font-size:0.86rem;">🧠 Gemini Mentor is writing your detailed Marathi + English note, PYQ repeat count &amp; memory trick...</div>';
+      } else if (exp._error) {
+        html += '<div style="color:#fca5a5;font-size:0.85rem;">Temporary AI pause: ' + escHtml(exp._error) + ' <button class="btn" style="margin-left:8px;" onclick="retryExplain()">🔄 Retry Note</button></div>';
+      } else {
+        html += '<div style="font-weight:700;color:#fff;margin-bottom:6px;">📌 ' + escHtml(exp.conceptTitle || q.Topic) + (exp.cached ? ' <span style="font-size:0.74rem;color:#6ee7b7;">(⚡ Synced from MasterNotes)</span>' : '') + '</div>';
+        html += '<div class="exp-section pyq-box"><h4>📊 MPSC PYQ History &amp; Repeat Frequency</h4>' + formatNoteHtml(exp.pyqHistory || q.PYQFrequency || 'Recurring MPSC prelims concept.') + '</div>';
+        html += '<div class="exp-section"><h4>मराठी सखोल स्पष्टीकरण</h4>' + formatNoteHtml(exp.detailMR) + '</div>';
+        html += '<div class="exp-section"><h4>English Complete Note</h4>' + formatNoteHtml(exp.detailEN) + '</div>';
+        html += '<div class="exp-section"><h4>4-Option Dissection</h4>' + formatNoteHtml(exp.optionDissection) + '</div>';
+        html += '<div class="exp-section trick"><h4>🧠 Memory Hook / लक्षात ठेवण्याची ट्रिक</h4>' + formatNoteHtml(exp.memoryTrick) + '</div>';
+        html += '<div class="exp-section trap"><h4>⚠️ Exam-Hall Confusion Buster (-0.25 Guard)</h4>' + formatNoteHtml(exp.confusionBuster) + '</div>';
+      }
+    }
+    html += '</div>';
+
+    var isLast = (state.curIdx === state.filtered.length - 1);
+    html += '<div class="q-nav"><div class="ctrl-group"><button class="btn" ' + (state.curIdx === 0 ? 'disabled' : '') + ' onclick="jumpTo(' + (state.curIdx - 1) + ')">← Prev</button><button class="btn" onclick="pinWeak(\'' + escHtml(q.SliceID) + '\')">🔁 Flag Weak</button></div><div class="ctrl-group">' + (isLast ? '<button class="btn btn-purple" onclick="loadExtraFuel()">🚀 Extra Study Fuel</button>' : '<button class="btn btn-primary" onclick="jumpTo(' + (state.curIdx + 1) + ')">Next →</button>') + '</div></div>';
+    box.innerHTML = html;
+  }
+
+  async function selectOption(optKey) {
+    var q = state.filtered[state.curIdx];
+    if (!q || state.answers[q.QID]) return;
+    if (!state.timerRunning) toggleSessionTimer();
+    state.answers[q.QID] = optKey;
+    state.explanations[q.QID] = { _loading: true };
+    saveLocalCheckpoint(); updateScoreboard(); renderPalette(); renderQuestion();
+    await fetchExplanationFor(q, optKey);
+  }
+
+  async function retryExplain() {
+    var q = state.filtered[state.curIdx];
+    if (!q) return;
+    state.explanations[q.QID] = { _loading: true }; renderQuestion();
+    await fetchExplanationFor(q, state.answers[q.QID]);
+  }
+
+  async function fetchExplanationFor(q, optKey) {
+    try {
+      var res = await apiPost({
+        action: 'explainAndLog', sessionId: state.sessionId,
+        qid: q.QID, sliceId: q.SliceID, subject: q.Subject, topic: q.Topic,
+        selectedOpt: optKey, correctOpt: q.CorrectOpt,
+        qMR: q.Q_MR, qEN: q.Q_EN,
+        optA: q.OptA_MR + ' / ' + q.OptA_EN, optB: q.OptB_MR + ' / ' + q.OptB_EN,
+        optC: q.OptC_MR + ' / ' + q.OptC_EN, optD: q.OptD_MR + ' / ' + q.OptD_EN
+      });
+      state.explanations[q.QID] = res;
+      saveLocalCheckpoint(); renderQuestion();
+      apiPost({ action: 'getSiteState' }).then(function(s) { state.site = s; renderTopBar(s); }).catch(function(){});
+    } catch (e) { state.explanations[q.QID] = { _error: e.message }; renderQuestion(); }
+  }
+
+  async function pinWeak(sliceId) {
+    if (!sliceId) return;
+    try {
+      var res = await apiPost({ action: 'pinWeakTopic', sliceId: sliceId });
+      showToast(res.pinned ? '🔁 Pinned ' + res.topic + ' into tomorrow recall queue!' : 'Topic flagged.');
+    } catch (e) { showToast('Could not pin topic: ' + e.message); }
+  }
+
+  async function loadExtraFuel() {
+    var btn = document.getElementById('fuelBtn');
+    var focus = document.getElementById('fuelFocus').value || 'ALL';
+    btn.disabled = true; btn.textContent = '⏳ Generating Round #' + state.extraRound + '...';
+    try {
+      var res = await apiPost({ action: 'generateExtraFuel', focus: focus, roundNum: state.extraRound });
+      var added = res.questions || [];
+      if (added.length) {
+        var firstNewIdx = state.allQuestions.length;
+        state.allQuestions = state.allQuestions.concat(added);
+        state.extraRound++; state.activeSubject = 'ALL';
+        state.filtered = state.allQuestions.slice(); state.curIdx = firstNewIdx;
+        renderSubjectTabs(); renderPalette(); renderQuestion();
+        showToast('🔥 Added ' + added.length + ' Extra Study Fuel Qs!');
+        document.getElementById('questionArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } catch (e) { showToast('Extra Fuel error: ' + e.message); }
+    finally { btn.disabled = false; btn.textContent = '⚡ Load Extra Fuel'; }
+  }
+
+  function jumpTo(idx) {
+    if (idx < 0 || idx >= state.filtered.length) return;
+    state.curIdx = idx; saveLocalCheckpoint(); renderQuestion(); renderPalette();
+    document.getElementById('questionArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateScoreboard() {
+    var solved = 0, ok = 0, bad = 0;
+    state.allQuestions.forEach(function(q) {
+      var a = state.answers[q.QID]; if (!a) return;
+      solved++; if (a === q.CorrectOpt) ok++; else bad++;
+    });
+    document.getElementById('scSolved').textContent = solved;
+    document.getElementById('scOk').textContent = ok;
+    document.getElementById('scBad').textContent = bad;
+    document.getElementById('scNet').textContent = (ok - bad * 0.25).toFixed(2);
+  }
+
+  function renderPalette() {
+    document.getElementById('paletteCount').textContent = state.filtered.length + ' Qs';
+    var html = '';
+    state.filtered.forEach(function(q, i) {
+      var a = state.answers[q.QID];
+      var isExtra = String(q.SourceType || '').indexOf('EXTRA_FUEL') === 0;
+      var cls = 'omr-dot' + (i === state.curIdx ? ' active' : '') + (isExtra ? ' extra-dot' : '');
+      if (a) cls += (a === q.CorrectOpt ? ' ok' : ' bad');
+      html += '<button class="' + cls + '" onclick="jumpTo(' + i + ')">' + (i + 1) + '</button>';
+    });
+    document.getElementById('omrGrid').innerHTML = html;
+  }
+
+  function updateTimerDisplay() {
+    var m = Math.floor(state.secLeft / 60); var s = state.secLeft % 60;
+    document.getElementById('sessionTimer').textContent = '⏱️ ' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function toggleSessionTimer() {
+    var btn = document.getElementById('timerToggleBtn');
+    if (state.timerRunning) { clearInterval(state.timerHandle); state.timerRunning = false; btn.textContent = '▶ Resume'; }
+    else {
+      state.timerRunning = true; btn.textContent = '⏸ Pause';
+      state.timerHandle = setInterval(function() { if (state.secLeft > 0) { state.secLeft--; updateTimerDisplay(); } if (state.secLeft % 15 === 0) saveLocalCheckpoint(); }, 1000);
+    }
+  }
+  function resetSessionTimer() { clearInterval(state.timerHandle); state.timerRunning = false; state.secLeft = 3600; document.getElementById('timerToggleBtn').textContent = '▶ Start'; updateTimerDisplay(); }
+
+  async function finishAndCompile() {
+    var btn = document.getElementById('submitStudyBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Compiling Notes PDF into Drive Vault...'; }
+    showToast('🏁 Submitting today study & building your Drive PDF...');
+    try {
+      var res = await apiPost({ action: 'finishSessionAndCompile' });
+      if (res.siteState) { state.site = res.siteState; renderTopBar(res.siteState); }
+      showPdfResult(res.compiled);
+      document.getElementById('pdfResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) { showToast('Compile note: ' + e.message); }
+    finally { if (btn) { btn.disabled = false; btn.textContent = '🏁 Submit Today\'s Study & Build Notes PDF'; } }
+  }
+
+  async function exportPDF(scope, subject) {
+    showToast('📄 Building formatted Unicode Marathi PDF in Google Drive...');
+    try { var res = await apiPost({ action: 'exportNotesPDF', scope: scope, subject: subject }); showPdfResult(res); }
+    catch (e) { showToast('PDF Export: ' + e.message); }
+  }
+
+  function showPdfResult(pdf) {
+    var el = document.getElementById('pdfResult');
+    if (!pdf || pdf.error) { el.innerHTML = '⚠️ ' + escHtml((pdf && pdf.error) || 'Solve at least 1 question first to generate notes PDF.'); el.classList.add('show'); return; }
+    el.innerHTML = '✅ <strong>Saved to Drive Folder:</strong> <code>' + escHtml(pdf.folderName) + '</code> (' + pdf.count + ' concepts) — <a href="' + escHtml(pdf.pdfUrl) + '" target="_blank">📄 Open / Download ' + escHtml(pdf.fileName) + ' ↗</a>';
+    el.classList.add('show'); showToast('✅ Notes PDF saved in Google Drive Vault!');
+  }
+
+  function copyChatReport() {
+    var s = state.site || {}; var syl = s.syllabus || {}; var mem = s.memory || {};
+    var txt = [
+      '📊 MPSC Group C Daily Sync Report — ' + (s.userName || 'Sagar'),
+      'Date: ' + (s.today || '') + ' (Day ' + (s.dayNum || 1) + ' | ' + (s.daysToExam || 0) + ' Days Left to Jan 24)',
+      'Syllabus Coverage: ' + (syl.percentCompleted || 0) + '% (' + (syl.completedSlices || 0) + '/' + (syl.totalSlices || 147) + ' done | Mastered: ' + (syl.masteredSlices || 0) + ' | Needs Rev: ' + (syl.needsRevisionSlices || 0) + ')',
+      'Session Score: Attempted ' + document.getElementById('scSolved').textContent + ' | Correct ' + document.getElementById('scOk').textContent + ' | Wrong ' + document.getElementById('scBad').textContent + ' | Net ' + document.getElementById('scNet').textContent,
+      'All-Time Stats: Solved ' + (mem.totalSolved || 0) + ' | Net ' + (mem.allTimeNet || 0) + ' | Acc ' + (mem.allTimeAcc || 0) + '% | Notes Archived: ' + (mem.totalNotesArchived || 0)
+    ].join('\n');
+    navigator.clipboard.writeText(txt).then(function() { showToast('📋 Daily report copied!'); });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (document.getElementById('urlModal').classList.contains('open')) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowRight') jumpTo(state.curIdx + 1);
+    else if (e.key === 'ArrowLeft') jumpTo(state.curIdx - 1);
+    else if (['1','2','3','4'].indexOf(e.key) !== -1) selectOption(['A','B','C','D'][Number(e.key) - 1]);
+  });
+
+  document.getElementById('langSelect').value = state.lang;
+  initMobileLayout();
+  startClocks();
+  if (!API_URL) openUrlModal();
+  else refreshAll();
+</script>
+</body>
+</html>
